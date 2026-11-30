@@ -1,8 +1,23 @@
-
+// src/pages/Home.jsx
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { servicesData } from "../data/servicesData";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Check,
+  X,
+  Compass,
+  PenTool,
+  Rocket,
+  BarChart3,
+  ShoppingBag,
+  Coffee,
+  Laptop,
+  HeartPulse,
+  Building2,
+  Briefcase,
+  Star,
+} from "lucide-react";
 
 const slides = [
   {
@@ -61,30 +76,105 @@ const slides = [
   },
 ];
 
-const featuredWork = [
+const processSteps = [
   {
-    title: "Kova Craft Roasters — Emblem & Packaging",
-    category: "Logo Design",
-    image:
-      "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=800&q=80",
+    step: "01",
+    icon: Compass,
+    title: "Discovery & Brand Audit",
+    text: "We study your business goals, target buyers, and competitors to uncover the exact visual and social angle that makes you stand out.",
   },
   {
-    title: "Nova Social — Instagram Campaign",
-    category: "Social Media Marketing",
-    image:
-      "https://images.unsplash.com/photo-1726066012749-f81bf4422d4e?auto=format&fit=crop&w=800&q=80",
+    step: "02",
+    icon: PenTool,
+    title: "Identity & Logo Crafting",
+    text: "Our designers build custom logos, typography, and color systems engineered to look sharp across packaging, websites, and mobile screens.",
   },
   {
-    title: "Atelier Architecture — Brand Identity",
-    category: "Brand Identity",
-    image:
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80",
+    step: "03",
+    icon: Rocket,
+    title: "Social Engine Launch",
+    text: "We transform your new visual identity into cohesive feeds, scroll-stopping reels, and storytelling captions built for daily engagement.",
   },
   {
-    title: "Verve Audio Gear — Paid Social Ads",
-    category: "Paid Social Ads",
-    image:
-      "https://images.unsplash.com/photo-1505751171710-1f6d0ace5a85?auto=format&fit=crop&w=800&q=80",
+    step: "04",
+    icon: BarChart3,
+    title: "Scale & Optimize ROI",
+    text: "Through ongoing analytics, creative testing, and targeted Meta & TikTok campaigns, we turn attention into consistent leads and sales.",
+  },
+];
+
+const agencyPillars = [
+  "100% original creative concepts — never recycled templates",
+  "One unified studio for both visual branding and social growth",
+  "Clear communication, fast turnarounds, and honest reporting",
+  "Designs built specifically for modern mobile-first audiences",
+];
+
+const industries = [
+  {
+    icon: ShoppingBag,
+    title: "E-Commerce & Retail",
+    desc: "Scroll-stopping product ads, unboxing packaging, and cohesive store branding built to lift online conversions.",
+  },
+  {
+    icon: Coffee,
+    title: "Restaurants & Cafes",
+    desc: "Appetizing visual identities, local promo reels, and geo-targeted campaigns that drive daily walk-in traffic.",
+  },
+  {
+    icon: Laptop,
+    title: "Tech & SaaS Startups",
+    desc: "Minimalist app-ready logos, pitch-deck polish, and B2B LinkedIn authority content that builds instant trust.",
+  },
+  {
+    icon: HeartPulse,
+    title: "Fitness & Wellness",
+    desc: "High-energy Instagram reels, membership lead funnels, and modern brand kits for gyms, clinics, and studios.",
+  },
+  {
+    icon: Building2,
+    title: "Real Estate & Architecture",
+    desc: "Luxury monograms, clean property tour covers, and high-net-worth social branding for agents and firms.",
+  },
+  {
+    icon: Briefcase,
+    title: "Local Services & Franchises",
+    desc: "Multi-location brand guidelines, Canva launch templates, and local Meta lead ads that keep bookings full.",
+  },
+];
+
+const oldWayPoints = [
+  "Hiring separate freelancers for logos, reels, and paid ads",
+  "Inconsistent colors and fonts across Instagram and print",
+  "Generic cookie-cutter templates that blend into the feed",
+  "Slow revisions and zero clarity on ad performance",
+];
+
+const studioWayPoints = [
+  "One creative partner aligning your logo, identity, and social feeds",
+  "Consistent brand book applied across every single post and ad",
+  "100% original artwork engineered for modern mobile audiences",
+  "Transparent tracking focused on real leads, reach, and ROI",
+];
+
+const testimonials = [
+  {
+    quote:
+      "Single Source completely transformed how our brand looks online. Our new logo feels timeless, and our Instagram inquiries tripled within two months.",
+    author: "Daniel Mercer",
+    role: "Founder, Kova Craft Roasters",
+  },
+  {
+    quote:
+      "Having our branding and social ads handled by one team saved us hours every week. Everything finally looks cohesive and our ad costs dropped fast.",
+    author: "Sarah Jenkins",
+    role: "Marketing Director, Pulse Studio",
+  },
+  {
+    quote:
+      "They understood our vision immediately. No fluff, fast turnaround, and clean creative work that actually brings paying clients through the door.",
+    author: "Marcus Chen",
+    role: "Partner, Atelier Architecture",
   },
 ];
 
@@ -98,11 +188,10 @@ export default function Home() {
     setCurrent((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-16">
-
-      {/* 6-Slide Hero Slider */}
-      <div className="relative border border-gray-300 bg-black overflow-hidden rounded-lg">
-        <div className="relative h-72 sm:h-96 md:h-[460px]">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-20">
+      {/* 1. 6-Slide Hero Slider */}
+      <div className="relative border border-gray-300 bg-black overflow-hidden rounded-xl">
+        <div className="relative h-72 sm:h-96 md:h-[470px]">
           <img
             src={slides[current].image}
             alt={slides[current].headline}
@@ -127,10 +216,10 @@ export default function Home() {
             </div>
 
             <Link
-              to="/services"
-              className="bg-white text-[#111111] hover:bg-[#d91b5c] hover:text-white text-xs font-bold px-5 py-3 shrink-0 text-center"
+              to="/contact"
+              className="bg-white text-[#111111] hover:bg-[#d91b5c] hover:text-white text-xs font-bold px-6 py-3.5 rounded shrink-0 text-center"
             >
-              Explore All 15 Services
+              Get Started Today
             </Link>
           </div>
         </div>
@@ -159,162 +248,306 @@ export default function Home() {
               onClick={() => setCurrent(index)}
               aria-label={`Slide ${index + 1}`}
               className={`h-2 rounded-full cursor-pointer ${
-                current === index
-                  ? "w-6 bg-[#d91b5c]"
-                  : "w-2 bg-white/60"
+                current === index ? "w-6 bg-[#d91b5c]" : "w-2 bg-white/60"
               }`}
             />
           ))}
         </div>
       </div>
 
-      {/* 15 Black Category Cards */}
-      <section>
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#d91b5c]">
-              15 Specialized Solutions
-            </p>
+      {/* 2. Fresh Split Editorial Section (Agency Positioning) */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="lg:col-span-7 space-y-5">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#d91b5c]">
+            Single Source Marketing
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#111111] leading-tight">
+            Strong Brands Don&apos;t Happen By Accident. They Are{" "}
+            <span className="text-[#d91b5c]">Designed To Convert.</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+            Most businesses split their marketing across disconnected places—one
+            person designs a logo, someone else posts random graphics, and
+            nobody owns the bigger picture. The result is a forgettable brand
+            that struggles to earn trust online.
+          </p>
+          <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+            We bring brand identity and social media growth together in one
+            focused studio. From the first sketch of your logo to every daily
+            reel, carousel, and ad campaign, your audience experiences one bold,
+            unmistakable voice.
+          </p>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#111111] mt-1">
-              Social Media Marketing &amp; Logo Design Services
-            </h2>
+          <div className="pt-2 flex flex-wrap gap-4">
+            <Link
+              to="/our-story"
+              className="bg-[#111111] hover:bg-[#d91b5c] text-white text-xs font-bold px-6 py-3 rounded"
+            >
+              Read Our Story &gt;
+            </Link>
+            <Link
+              to="/clients"
+              className="border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white text-xs font-bold px-6 py-3 rounded"
+            >
+              Meet Our Clients
+            </Link>
           </div>
-
-          <Link
-            to="/services"
-            className="text-xs font-semibold text-[#111111] hover:text-[#d91b5c]"
-          >
-            View Detailed Breakdown &gt;
-          </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {servicesData.map((item) => {
-            const Icon = item.icon;
+        {/* Right Highlight Card */}
+        <div className="lg:col-span-5 bg-[#111111] text-white rounded-xl p-8 space-y-5">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-[#d91b5c]">
+            The Single Source Standard
+          </span>
+          <h3 className="text-xl font-bold leading-snug">
+            Why Growing Businesses Choose Our Studio
+          </h3>
+          <ul className="space-y-3.5 pt-2">
+            {agencyPillars.map((point, idx) => (
+              <li
+                key={idx}
+                className="flex items-start gap-3 text-xs text-gray-300 leading-relaxed"
+              >
+                <span className="w-5 h-5 rounded-full bg-[#d91b5c] text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <Check size={12} strokeWidth={3} />
+                </span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
+      {/* 3. Agency Stats Strip */}
+      <section className="bg-[#f5f5f5] border border-gray-200 rounded-xl p-8 sm:p-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div>
+          <p className="text-3xl font-bold text-[#111111]">2000+</p>
+          <p className="text-xs text-gray-600 mt-1">Custom Logos Designed</p>
+        </div>
+
+        <div>
+          <p className="text-3xl font-bold text-[#d91b5c]">1500+</p>
+          <p className="text-xs text-gray-600 mt-1">Social Brands Managed</p>
+        </div>
+
+        <div>
+          <p className="text-3xl font-bold text-[#111111]">3.5x</p>
+          <p className="text-xs text-gray-600 mt-1">Avg. Engagement Boost</p>
+        </div>
+
+        <div>
+          <p className="text-3xl font-bold text-[#d91b5c]">100%</p>
+          <p className="text-xs text-gray-600 mt-1">Original Creative Work</p>
+        </div>
+      </section>
+
+      {/* 4. How We Work — 4-Step Agency Process */}
+      <section>
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#d91b5c]">
+            Our Creative Process
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#111111] mt-2">
+            How We Take Your Brand From Idea To Authority
+          </h2>
+          <p className="text-xs sm:text-sm text-gray-600 mt-2">
+            A clear, structured four-stage workflow designed to remove guesswork
+            and deliver measurable momentum.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {processSteps.map((item) => {
+            const Icon = item.icon;
             return (
               <div
-                key={item.id}
-                className="bg-[#111111] text-white p-6 rounded-lg flex flex-col justify-between min-h-[200px] border border-gray-800 hover:border-[#d91b5c]"
+                key={item.step}
+                className="border border-gray-200 rounded-xl bg-white p-6 flex flex-col justify-between shadow-sm"
               >
                 <div>
-                  <div className="flex items-center gap-3 mb-3.5">
-                    <div className="w-9 h-9 rounded-full bg-[#d91b5c] flex items-center justify-center shrink-0">
-                      <Icon size={16} className="text-white" />
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="w-10 h-10 rounded-lg bg-[#111111] text-white flex items-center justify-center">
+                      <Icon size={18} />
                     </div>
-
-                    <h3 className="text-base font-semibold leading-snug">
-                      {item.title}
-                    </h3>
+                    <span className="text-2xl font-extrabold text-gray-200">
+                      {item.step}
+                    </span>
                   </div>
-
-                  <p className="text-xs leading-relaxed text-gray-300">
-                    {item.short}
+                  <h3 className="text-base font-bold text-[#111111] mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-gray-600 leading-relaxed">
+                    {item.text}
                   </p>
                 </div>
-
-                <Link
-                  to="/services"
-                  className="text-xs font-semibold text-white hover:text-[#d91b5c] mt-5 inline-block"
-                >
-                  Read More &gt;
-                </Link>
               </div>
             );
           })}
         </div>
       </section>
 
-      {/* Agency Stats Strip */}
-      <section className="bg-[#f5f5f5] border border-gray-200 rounded-lg p-8 sm:p-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-        <div>
-          <p className="text-3xl font-bold text-[#111111]">
-            2000+
+      {/* 5. NEW SECTION: Industries We Help Grow */}
+      <section>
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#d91b5c]">
+            Who We Build For
           </p>
-          <p className="text-xs text-gray-600 mt-1">
-            Custom Logos Designed
-          </p>
-        </div>
-
-        <div>
-          <p className="text-3xl font-bold text-[#d91b5c]">
-            1500+
-          </p>
-          <p className="text-xs text-gray-600 mt-1">
-            Social Brands Managed
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#111111] mt-2">
+            Industries We Help Stand Out &amp; Scale
+          </h2>
+          <p className="text-xs sm:text-sm text-gray-600 mt-2">
+            Every industry speaks a different visual language. We tailor our
+            logo craft and social campaigns to your exact market.
           </p>
         </div>
 
-        <div>
-          <p className="text-3xl font-bold text-[#111111]">
-            3.5x
-          </p>
-          <p className="text-xs text-gray-600 mt-1">
-            Avg. Engagement Boost
-          </p>
-        </div>
-
-        <div>
-          <p className="text-3xl font-bold text-[#d91b5c]">
-            100%
-          </p>
-          <p className="text-xs text-gray-600 mt-1">
-            Original Creative Work
-          </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {industries.map((ind) => {
+            const Icon = ind.icon;
+            return (
+              <div
+                key={ind.title}
+                className="border border-gray-200 rounded-xl bg-[#fafafa] p-6 hover:border-[#111111]"
+              >
+                <div className="w-10 h-10 rounded-full bg-[#111111] text-white flex items-center justify-center mb-4">
+                  <Icon size={18} />
+                </div>
+                <h3 className="text-base font-bold text-[#111111]">
+                  {ind.title}
+                </h3>
+                <p className="text-xs text-gray-600 leading-relaxed mt-2">
+                  {ind.desc}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* Featured Work Showcase */}
+      {/* 6. NEW SECTION: Comparison (Freelancers vs Single Source Studio) */}
       <section>
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#d91b5c]">
-              Recent Projects
-            </p>
-
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#111111] mt-1">
-              Featured Branding &amp; Social Work
-            </h2>
-          </div>
-
-          <Link
-            to="/work"
-            className="text-xs font-semibold text-[#111111] hover:text-[#d91b5c]"
-          >
-            See Full Work &gt;
-          </Link>
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#d91b5c]">
+            The Difference
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#111111] mt-2">
+            Why One Unified Studio Beats Disconnected Freelancers
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {featuredWork.map((work) => (
-            <Link
-              key={work.title}
-              to="/work"
-              className="group block"
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Traditional / Fragmented */}
+          <div className="border border-gray-200 rounded-xl bg-white p-8">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-gray-400">
+              The Old Way
+            </span>
+            <h3 className="text-xl font-bold text-[#111111] mt-1 mb-5">
+              Disconnected Freelancers
+            </h3>
+            <ul className="space-y-3.5">
+              {oldWayPoints.map((pt, i) => (
+                <li
+                  key={i}
+                  className="flex items-start gap-3 text-xs sm:text-sm text-gray-600"
+                >
+                  <span className="w-5 h-5 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <X size={12} strokeWidth={3} />
+                  </span>
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Single Source Studio */}
+          <div className="rounded-xl bg-[#111111] text-white p-8 border-2 border-[#d91b5c]">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#d91b5c]">
+              The Smart Way
+            </span>
+            <h3 className="text-xl font-bold text-white mt-1 mb-5">
+              Single Source Marketing Studio
+            </h3>
+            <ul className="space-y-3.5">
+              {studioWayPoints.map((pt, i) => (
+                <li
+                  key={i}
+                  className="flex items-start gap-3 text-xs sm:text-sm text-gray-200"
+                >
+                  <span className="w-5 h-5 rounded-full bg-[#d91b5c] text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <Check size={12} strokeWidth={3} />
+                  </span>
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. NEW SECTION: Client Testimonials */}
+      <section>
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#d91b5c]">
+            Client Feedback
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#111111] mt-2">
+            Trusted By Founders &amp; Marketing Leaders
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {testimonials.map((t) => (
+            <div
+              key={t.author}
+              className="border border-gray-200 rounded-xl bg-white shadow-sm p-6 flex flex-col justify-between"
             >
-              <div className="aspect-[16/11] bg-gray-100 rounded-lg overflow-hidden border border-gray-200">
-                <img
-                  src={work.image}
-                  alt={work.title}
-                  className="w-full h-full object-cover"
-                />
+              <div>
+                <div className="flex items-center gap-1 text-[#d91b5c] mb-4">
+                  {[...Array(5)].map((_, idx) => (
+                    <Star key={idx} size={14} fill="#d91b5c" />
+                  ))}
+                </div>
+                <p className="text-xs sm:text-sm text-gray-700 leading-relaxed italic">
+                  &ldquo;{t.quote}&rdquo;
+                </p>
               </div>
 
-              <p className="text-[10px] font-bold uppercase tracking-wider text-[#d91b5c] mt-2.5">
-                {work.category}
-              </p>
-
-              <h3 className="text-xs font-bold text-[#111111] mt-0.5 leading-snug group-hover:text-[#d91b5c]">
-                {work.title}
-              </h3>
-            </Link>
+              <div className="mt-6 pt-4 border-t border-gray-100">
+                <p className="text-xs font-bold text-[#111111]">{t.author}</p>
+                <p className="text-[11px] text-gray-500">{t.role}</p>
+              </div>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* Bottom CTA Box */}
-      <section className="bg-[#111111] text-white rounded-lg p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      {/* 8. Brand Manifesto & Promise Quote */}
+      <section className="border-t border-b border-gray-200 py-14 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+        <div className="md:col-span-2">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#d91b5c] mb-2">
+            Our Creative Belief
+          </p>
+          <blockquote className="text-xl sm:text-2xl font-bold text-[#111111] leading-snug">
+            &ldquo;Great design earns attention in one second. Smart social
+            marketing turns that attention into long-term revenue.&rdquo;
+          </blockquote>
+        </div>
+        <div className="bg-[#fafafa] border border-gray-200 rounded-xl p-6">
+          <p className="text-xs text-gray-600 leading-relaxed">
+            Whether you are launching day one or scaling an established brand,
+            our team focuses on clarity, craft, and real business outcomes.
+          </p>
+          <Link
+            to="/contact"
+            className="inline-block mt-4 text-xs font-bold text-[#d91b5c] hover:underline"
+          >
+            Schedule A Strategy Call &gt;
+          </Link>
+        </div>
+      </section>
+
+      {/* 9. Bottom CTA Box */}
+      <section className="bg-[#111111] text-white rounded-xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
           <h2 className="text-2xl sm:text-3xl font-bold">
             Ready to Upgrade Your Logo &amp; Social Media?

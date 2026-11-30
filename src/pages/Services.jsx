@@ -25,11 +25,12 @@ export default function Services() {
       {/* Clean Header */}
       <PageBanner>
         <h1 className="text-3xl sm:text-4xl font-bold text-[#111111]">
-          Our 15 <span className="text-[#d91b5c]">Services</span>
+          Brand Identity &amp;{" "}
+          <span className="text-[#d91b5c]">Social Media Growth</span>
         </h1>
         <p className="text-xs sm:text-sm text-gray-600 mt-2 max-w-2xl">
-          Complete solutions in Custom Logo Design, Brand Identity, and Social
-          Media Marketing.
+          Tailored creative solutions in Custom Logo Design, Visual Branding,
+          and High-Converting Social Media Marketing.
         </p>
       </PageBanner>
 
@@ -66,7 +67,7 @@ export default function Services() {
                     : "lg:mr-auto lg:flex-row border-l-4 border-l-[#111111]"
                 }`}
               >
-                {/* Clean Framed Image (No Stretching, No Stickers) */}
+                {/* Clean Framed Image */}
                 <div className="w-full lg:w-[340px] shrink-0">
                   <div className="w-full h-56 sm:h-60 rounded-lg overflow-hidden border border-gray-200 bg-gray-100">
                     <img
@@ -74,14 +75,6 @@ export default function Services() {
                       alt={service.title}
                       className="w-full h-full object-cover"
                     />
-                  </div>
-                  <div className="mt-3 flex items-center justify-between text-[11px] text-gray-500 px-1">
-                    <span className="font-bold text-[#111111]">
-                      Timeline: {service.timeline}
-                    </span>
-                    <span className="font-semibold text-[#d91b5c]">
-                      {service.category}
-                    </span>
                   </div>
                 </div>
 
