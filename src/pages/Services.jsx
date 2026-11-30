@@ -67,13 +67,13 @@ export default function Services() {
                     : "lg:mr-auto lg:flex-row border-l-4 border-l-[#111111]"
                 }`}
               >
-                {/* Clean Framed Image */}
-                <div className="w-full lg:w-[340px] shrink-0">
-                  <div className="w-full h-56 sm:h-60 rounded-lg overflow-hidden border border-gray-200 bg-gray-100">
+                {/* Full Uncropped Image */}
+                <div className="w-full lg:w-[360px] shrink-0">
+                  <div className="w-full rounded-lg overflow-hidden border border-gray-200 bg-[#fafafa] flex items-center justify-center">
                     <img
                       src={service.image}
                       alt={service.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-auto max-h-[440px] object-contain block"
                     />
                   </div>
                 </div>

@@ -192,7 +192,7 @@ export const servicesData = [
     title: "Instagram Grid & Profile Makeover",
     icon: Layout,
     image:
-      "https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=900&q=80",
+      "https://i.pinimg.com/1200x/92/a3/75/92a375be11198ef157d8e335e73ad9ed.jpg",
     short:
       "Transform your profile bio, story highlights, and top 9 grid into a conversion machine.",
     overview:
@@ -255,7 +255,7 @@ export const servicesData = [
     title: "Meta (Facebook & Instagram) Ads",
     icon: Megaphone,
     image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+      "https://i.pinimg.com/736x/d8/57/83/d85783690f8b6c0d34babbf87b58ef39.jpg",
     short:
       "Full-funnel ad campaigns engineered to lower cost-per-lead and scale revenue.",
     overview:
@@ -276,7 +276,7 @@ export const servicesData = [
     title: "TikTok Ads & Spark Campaigns",
     icon: Zap,
     image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
+      "https://i.pinimg.com/736x/5f/d8/25/5fd825a8e45f25a619bf146cdab41c69.jpg",
     short:
       "Native-style video ads that blend seamlessly into the For You feed and convert.",
     overview:
