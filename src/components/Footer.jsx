@@ -39,7 +39,7 @@ export default function Footer() {
             </li>
             <li>
               <Link to="/services" className="hover:text-[#d91b5c]">
-                Services (15)
+                Services
               </Link>
             </li>
             <li>

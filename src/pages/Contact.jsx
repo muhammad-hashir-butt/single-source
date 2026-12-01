@@ -124,11 +124,11 @@ export default function Contact() {
 
           {/* Right Column */}
           <div>
-            <div className="w-full bg-gray-100 border border-gray-200 overflow-hidden">
+            <div className="w-full bg-gray-100 border border-gray-200 rounded-xl shadow-sm overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80"
+                src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1000&q=80"
                 alt="Single Source Creative Studio"
-                className="w-full h-72 object-cover"
+                className="w-full h-80 object-cover"
               />
             </div>
           </div>

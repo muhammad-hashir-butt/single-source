@@ -24,7 +24,7 @@ export const servicesData = [
     title: "Custom Logo Design",
     icon: PenTool,
     image:
-      "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=80",
+      "https://i.pinimg.com/736x/f5/20/0f/f5200f1df4c7f011d38c4fed512a6406.jpg",
     short:
       "Original, timeless brand marks designed from scratch to make your business unmistakable.",
     overview:
@@ -66,7 +66,7 @@ export const servicesData = [
     title: "Minimalist Wordmark & Monogram",
     icon: Award,
     image:
-      "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=900&q=80",
+      "https://i.pinimg.com/736x/8e/40/c2/8e40c2a11c073d9e964019a4219959fa.jpg",
     short:
       "Sleek typography-driven logos and lettermarks for luxury and modern brands.",
     overview:
@@ -87,7 +87,7 @@ export const servicesData = [
     title: "Logo Refresh & Rebranding",
     icon: Repeat,
     image:
-      "https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&w=900&q=80",
+      "https://i.pinimg.com/1200x/20/94/b1/2094b15071773a3aabb14a645c145495.jpg",
     short:
       "Modernize an outdated logo while keeping the recognition you already earned.",
     overview:
@@ -108,7 +108,7 @@ export const servicesData = [
     title: "Packaging & Label Design",
     icon: Package,
     image:
-      "https://images.unsplash.com/photo-1617825295690-28ae56c56135?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      "https://i.pinimg.com/736x/52/35/2c/52352c954ffb1fc71bf5db8970cf5ca7.jpg",
     short:
       "Shelf-ready product boxes, pouches, and labels built to stand out in stores and unboxings.",
     overview:
@@ -129,7 +129,7 @@ export const servicesData = [
     title: "Social Media Strategy & Roadmap",
     icon: Share2,
     image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
+      "https://i.pinimg.com/736x/0b/77/86/0b7786ec84e2a4d6437afb86b5ae9b20.jpg",
     short:
       "Complete monthly blueprint covering content pillars, posting schedule, and growth goals.",
     overview:
@@ -171,7 +171,7 @@ export const servicesData = [
     title: "Instagram & TikTok Reels Production",
     icon: Video,
     image:
-      "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=80",
+      "https://i.pinimg.com/736x/63/d5/1a/63d51a203ec9b4e9d83178b92af570f6.jpg",
     short:
       "Scroll-stopping vertical videos with hooks, captions, and custom branded covers.",
     overview:
@@ -213,7 +213,7 @@ export const servicesData = [
     title: "Social Media Carousel Design",
     icon: Image,
     image:
-      "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=900&q=80",
+      "https://i.pinimg.com/736x/a5/50/95/a55095d3394938a7f135484f58b20f56.jpg",
     short:
       "Swipeable educational and storytelling carousels built for saves and shares.",
     overview:
